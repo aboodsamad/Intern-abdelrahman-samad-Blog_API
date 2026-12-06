@@ -1,9 +1,13 @@
 import express from "express";
+import router from "./routes/blog.routes.js"
 
 
 const app = express();
 app.use(express.json());
 const PORT = process.env.PORT || 3000;
+
+app.use("/blog",router);
+
 
 app.use((req, res) => {
   res.status(404).json({ error: "Route Not Found" });
