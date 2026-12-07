@@ -36,3 +36,9 @@ export async function addPost(req, res) {
   const post = await service.addPost(title, content, category, author);
   return res.status(201).json(post);
 }
+
+export async function getPosts(req,res){
+  console.log("controller");
+  const posts = await service.getPosts();
+  return res.status(200).json(posts);
+}

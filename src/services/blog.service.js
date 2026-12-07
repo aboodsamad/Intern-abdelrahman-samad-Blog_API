@@ -65,3 +65,10 @@ async function getAuthorId(author_name) {
   }
   return author;
 }
+
+export async function getPosts(){
+  const posts = await repo.getPosts();
+  if(!posts) return "there is no posts yet";
+  console.log(posts);
+  return posts;
+}
