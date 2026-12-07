@@ -3,7 +3,7 @@ import * as repo from "../repo/blog.repo.js";
 
 export async function addAuthor(name, email) {
   try {
-    const author =  await repo.addAuthor(name, email);
+    const author = await repo.addAuthor(name, email);
     return author;
   } catch (err) {
     if (err.code === "23505") {
@@ -13,8 +13,55 @@ export async function addAuthor(name, email) {
   }
 }
 
-export function getAuthor(name){
-    const author = repo.getAuthor(name);
-    if(!author) throw new AppError("Author has not been found", 404);
-    return author;
+export function getAuthor(name) {
+  const author = repo.getAuthor(name);
+  if (!author) throw new AppError("Author has not been found", 404);
+  return author;
+}
+
+export async function addCategory(name) {
+  try {
+    const category = await repo.addCategory(name);
+    return category;
+  } catch (err) {
+    if (err.code === "23505") {
+      throw new AppError("name already exist", 400);
+    }
+    if (err.code === "23502") {
+      throw new AppError("name can not be null", 400);
+    }
+    throw err;
+  }
+}
+
+export async function getCategories() {
+  const categories = await repo.getCategories();
+  return categories;
+}
+
+export async function addPost(title, content, category, author) {
+  const [author_id, category_id] = await Promise.all([
+    getCategoryId(category),
+    getAuthorId(author),
+  ]);
+
+
+  const post = await repo.addPost(title, content, category_id.id, author_id.id);
+  return post;
+}
+
+async function getCategoryId(category_name) {
+  const category = await repo.getCategoryId(category_name);
+  if (!category) {
+    throw new AppError("category does not exist", 404);
+  }
+  return category;
+}
+
+async function getAuthorId(author_name) {
+  const author = await repo.getAuthorId(author_name);
+  if (!author) {
+    throw new AppError("author does not exist", 404);
+  }
+  return author;
 }

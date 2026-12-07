@@ -14,7 +14,7 @@ export function checkName(req, res, next) {
   console.log(name);
 
   if (!name || typeof name !== "string" || !name.trim()) {
-    return next(new AppError("Name can not be empty", 400));
+    throw new AppError("Name can not be empty", 400);
   }
   next();
 }
@@ -22,5 +22,21 @@ export function checkEmial(req, res, next) {
   const email = req.body.email ?? "";
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) throw new AppError("Please Enter a valid Email");
+  next();
+}
+
+export function checkContent(req,res,next) {
+  const content = req.body.content ?? "";
+  if (!content || typeof content !== "string" || !content.trim()) {
+    throw new AppError("content can not be null", 400);
+  }
+  next();
+}
+
+export function checkTitle(req,res,next) {
+  const title = req.body.title ?? "";
+  if (!title || typeof title !== "string" || !title.trim()) {
+    throw new AppError("title can not be null", 400);
+  }
   next();
 }
