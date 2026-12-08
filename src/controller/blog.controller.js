@@ -9,7 +9,6 @@ import { AppError } from "../utils/AppError.js";
 export async function addAuthor(req, res) {
   const { name, email } = req.body;
   const author = await service.addAuthor(name, email);
-  console.log(author);
   return res.status(201).json(author);
 }
 
@@ -22,7 +21,6 @@ export async function getAuthor(req, res) {
 export async function addCategory(req, res) {
   const categoryName = req.body.name;
   const category = await service.addCategory(categoryName);
-  console.log(category);
   return res.status(201).json(category);
 }
 
@@ -38,7 +36,24 @@ export async function addPost(req, res) {
 }
 
 export async function getPosts(req,res){
-  console.log("controller");
   const posts = await service.getPosts();
   return res.status(200).json(posts);
+}
+
+export async function addComment(req, res){
+  const {content , author, post_id} = req.body;
+  const comment = await service.addComment(content, author, post_id);
+  return res.status(201).json(comment);
+
+}
+
+export async function getComments(req,res){
+  const commments = await service.getComments();
+  return res.status(200).json(commments);
+}
+
+export async function getPostCommnets(req,res){
+  const post_id = req.body.post_id;
+  const comments = await service.getPostCommnets(post_id);
+  return res.status(200).json(comments);
 }

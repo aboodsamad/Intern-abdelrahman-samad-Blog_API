@@ -45,9 +45,14 @@ export async function addPost(title, content, category, author) {
     getAuthorId(author),
   ]);
 
-
   const post = await repo.addPost(title, content, category_id.id, author_id.id);
   return post;
+}
+
+export async function getPosts() {
+  const posts = await repo.getPosts();
+  if (!posts) return "there is no posts yet";
+  return posts;
 }
 
 async function getCategoryId(category_name) {
@@ -66,9 +71,21 @@ async function getAuthorId(author_name) {
   return author;
 }
 
-export async function getPosts(){
-  const posts = await repo.getPosts();
-  if(!posts) return "there is no posts yet";
-  console.log(posts);
-  return posts;
+export async function addComment(title, author, post_id) {
+  const author_id = await getAuthorId(author);
+  const comment = await repo.addComments(title, author_id, post_id);
+  return comment;
+}
+
+
+export async function getComments(){
+  const commments = await repo.getComments();
+  if(!commments) return "there is no comments";
+
+  return commments;
+}
+
+export async function getPostCommnets(post_id){
+  const comments = repo.getPostCommnets(post_id);
+  return comments;
 }
