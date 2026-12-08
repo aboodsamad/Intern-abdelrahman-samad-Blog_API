@@ -112,3 +112,11 @@ export async function editPost(id, title, content, category_id, author_id) {
   const post = await repo.editPost(id, title, content, category_id, author_id);
   return post;
 }
+
+export async function deletePost(id){
+  const post = await repo.deletePost(id);
+  console.log(post);
+  if(!post) throw new AppError("there is no post with this id ", 404);
+  console.log("we are not here")
+  return post;
+}

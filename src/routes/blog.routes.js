@@ -15,6 +15,7 @@ import {
   addCategory,
   addComment,
   addPost,
+  deletePost,
   editPost,
   getAuthor,
   getAuthorPosts,
@@ -41,5 +42,6 @@ router.get("/post/get", getFullPost);
 router.get("/post/category", getPostsByCategory);
 router.get("/post/author", checkAuthorName, getAuthorPosts);
 router.patch("/post/:id",checkId, checkTitle, checkContent, checkAuthorId, checkCategoryId, editPost);
+router.delete("/post/:id", checkId, deletePost);
 
 export default router;

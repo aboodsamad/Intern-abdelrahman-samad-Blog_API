@@ -78,8 +78,7 @@ export async function getPostComments(post_id) {
 export async function getPostsByCategory(category_id) {
   const { rows } = await pool.query(
     `
-      SELECT 
-             p.id, p.title, p.content, p.created_at,
+      SELECT p.id, p.title, p.content, p.created_at,
              a.name AS author_name          
       FROM posts p
       JOIN authors a ON a.id = p.author_id
@@ -93,8 +92,7 @@ export async function getPostsByCategory(category_id) {
 export async function getAuthorPosts(author_name) {
   const { rows } = await pool.query(
     `
-    SELECT 
-           p.id, p.title, p.content,p.created_at,
+    SELECT p.id, p.title, p.content,p.created_at,
            c.name AS category
     FROM posts p
     JOIN category c ON c.id = p.category_id
@@ -110,12 +108,17 @@ export async function editPost(id, title, content, category_id, author_id) {
     `
         UPDATE posts 
         SET title =$2, content = $3, category_id = $4, author_id = $5 
-          WHERE id = $1 RETURNING *
+        WHERE id = $1 RETURNING *
     `,
     [id, title, content, category_id, author_id],
   );
   console.log(rows);
   return rows;
+}
+
+export async function deletePost(id){
+  const {rows} = await pool.query(`DELETE FROM posts WHERE id = $1 RETURNING *`,[id]);
+  return rows[0];
 }
 
 // export async function getPostCategory(cate_id){

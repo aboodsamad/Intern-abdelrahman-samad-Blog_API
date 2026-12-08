@@ -88,3 +88,9 @@ export async function editPost(req, res) {
   );
   return res.status(200).json(post);
 }
+
+export async function deletePost(req,res){
+  const id = Number(req.params.id);
+  const post = await service.deletePost(id);
+  return res.status(201).json(post);
+}
