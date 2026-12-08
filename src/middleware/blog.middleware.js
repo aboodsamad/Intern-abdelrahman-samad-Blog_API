@@ -3,7 +3,7 @@ import { AppError } from "../utils/AppError.js";
 export function checkId(req, res, next) {
   const id = Number(req.params.id);
   if (!Number.isInteger(id)) {
-    AppError("you have to enter the id ", 400);
+    throw new AppError("you have to enter the id ", 400);
   }
   req.params.id = id;
   next();
@@ -53,5 +53,18 @@ export function checkAuthorName(req,res, next){
 export async function checkPostId(req,res,next){
   const post_id = req.body.post_id ?? -1;
   if(post_id === -1) throw new AppError("post id can not be null", 400);
+  next();
+}
+
+export async function checkAuthorId(req,res,next){
+  const author_id = req.body.author_id ?? -1;
+  if(author_id === -1) throw new AppError("author id can not be null", 400);
+  next();
+}
+
+export async function checkCategoryId(req,res,next){
+  const CategoryId = req.body.Category_id ?? -1;
+   console.log(CategoryId);
+  if(CategoryId === -1) throw new AppError("category id can not be null", 400);
   next();
 }

@@ -77,21 +77,38 @@ export async function addComment(title, author, post_id) {
   return comment;
 }
 
-
-export async function getComments(){
+export async function getComments() {
   const commments = await repo.getComments();
-  if(!commments) return "there is no comments";
+  if (!commments) return "there is no comments";
 
   return commments;
 }
 
-export async function getPostCommnets(post_id){
+export async function getPostCommnets(post_id) {
   const comments = repo.getPostComments(post_id);
   return comments;
 }
 
-export async function getFullPost(post_id){
-  const post = await repo.getPost(post_id);
-  if(!post) throw new AppError("there is no posts with this id ",400);
+export async function getFullPost(post_id) {
+  const post = await repo.getFullPost(post_id);
+  if (!post) throw new AppError("there is no posts with this id ", 400);
+  return post;
+}
+
+export async function getPostsByCategory(category_id) {
+  const posts = await repo.getPostsByCategory(category_id);
+  if (!posts) throw new AppError("there is no posts in this category", 400);
+  return posts;
+}
+
+export async function getAuthorPosts(author_name) {
+  const posts = await repo.getAuthorPosts(author_name);
+  if (!posts)
+    throw new AppError("there is no posts writen by this author", 400);
+  return posts;
+}
+
+export async function editPost(id, title, content, category_id, author_id) {
+  const post = await repo.editPost(id, title, content, category_id, author_id);
   return post;
 }

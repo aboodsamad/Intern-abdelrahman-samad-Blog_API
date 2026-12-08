@@ -1,31 +1,45 @@
 import express from "express";
-import { checkAuthorName, checkContent, checkEmial, checkName, checkPostId, checkTitle } from "../middleware/blog.middleware.js";
+import {
+  checkAuthorId,
+  checkAuthorName,
+  checkCategoryId,
+  checkContent,
+  checkEmial,
+  checkId,
+  checkName,
+  checkPostId,
+  checkTitle,
+} from "../middleware/blog.middleware.js";
 import {
   addAuthor,
   addCategory,
   addComment,
   addPost,
+  editPost,
   getAuthor,
+  getAuthorPosts,
   getCategories,
   getComments,
   getFullPost,
   getPostCommnets,
-  getPosts
+  getPosts,
+  getPostsByCategory,
 } from "../controller/blog.controller.js";
-
 
 const router = express.Router();
 
-router.post("/addAuthor", checkName, checkEmial, addAuthor);
-router.get("/getauthor", checkName, getAuthor);
-router.post("/addcategory", checkName, addCategory);
-router.get("/getcategory", getCategories);
-router.post("/addpost", checkTitle,checkContent,addPost);
-router.get("/getposts",getPosts);
-router.post("/addcomment", checkAuthorName, checkContent, addComment);
-router.get("/getcomments", getComments);
-router.get("/getpostcomments", checkPostId, getPostCommnets);
-router.get("/post/get",getFullPost);
-
+router.post("/author/add", checkName, checkEmial, addAuthor);
+router.get("/author/get", checkName, getAuthor);
+router.post("/category/add", checkName, addCategory);
+router.get("/category/get", getCategories);
+router.post("/post/add", checkTitle, checkContent, addPost);
+router.get("/post/getall", getPosts);
+router.post("/comment/add", checkAuthorName, checkContent, addComment);
+router.get("/comment/get", getComments);
+router.get("/comment/getpost", checkPostId, getPostCommnets);
+router.get("/post/get", getFullPost);
+router.get("/post/category", getPostsByCategory);
+router.get("/post/author", checkAuthorName, getAuthorPosts);
+router.patch("/post/:id",checkId, checkTitle, checkContent, checkAuthorId, checkCategoryId, editPost);
 
 export default router;
