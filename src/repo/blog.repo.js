@@ -1,11 +1,11 @@
 import { pool } from "./db.repo.js";
 
 export async function addAuthor(name, email) {
-  const author = await pool.query(
+  const { rows } = await pool.query(
     "INSERT INTO AUTHORS (name, email) values ($1,$2) RETURNING *",
     [name, email],
   );
-  return author;
+  return rows[0];
 }
 
 export async function getAuthor(name) {
@@ -40,7 +40,21 @@ export async function getPosts() {
   return rows;
 }
 
-export async function addComments(content, authro_id, post_id) {
+export async function getPost(id) {
+  const { rows } = await pool.query(
+    `SELECT p.id, p.title, p.content, p.created_at,
+            a.name AS author_name,
+            c.name AS category_name 
+     FROM posts P 
+     JOIN authors a ON a.id = p.author_id
+     JOIN category c ON c.id = p.category_id
+     WHERE p.id = $1`,
+    [id],
+  );
+  return rows[0];
+}
+
+export async function addComments(content, post_id, authro_id) {
   const { rows } = await pool.query(
     "INSERT INTO comments (content, post_id,author_id) VALUES ($1,$2,$3) RETURNING * ",
     [content, post_id, authro_id],
@@ -53,32 +67,23 @@ export async function getComments() {
   return rows;
 }
 
-
-export async function getPostCommnets(post_id){
-  const {rows} = await  pool.query("SELECT * FROM comments WHERE post_id = $1", [post_id]);
+export async function getPostComments(post_id) {
+  const { rows } = await pool.query(
+    "SELECT * FROM comments WHERE post_id = $1",
+    [post_id],
+  );
   return rows;
 }
 
+// export async function getPostCategory(cate_id){
+//   const {rows} = await pool.query("SELECT name FROM category WHERE id = $1",[cate_id]);
+//   return rows;
+// }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// export async function getPostAuthor(auth_id){
+//   const {rows} = await pool.query("SELECT name FROM authors WHERE id = $1",[auth_id]);
+//   return rows;
+// }
 
 export async function getAuthorId(author) {
   const { rows } = await pool.query("SELECT id FROM authors WHERE name = $1", [
@@ -91,5 +96,5 @@ export async function getCategoryId(category) {
   const { rows } = await pool.query("SELECT id FROM category WHERE name = $1", [
     category,
   ]);
-  return rows[0];
+  return rows[0]?.id;
 }

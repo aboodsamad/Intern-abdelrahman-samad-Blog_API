@@ -86,6 +86,12 @@ export async function getComments(){
 }
 
 export async function getPostCommnets(post_id){
-  const comments = repo.getPostCommnets(post_id);
+  const comments = repo.getPostComments(post_id);
   return comments;
+}
+
+export async function getFullPost(post_id){
+  const post = await repo.getPost(post_id);
+  if(!post) throw new AppError("there is no posts with this id ",400);
+  return post;
 }

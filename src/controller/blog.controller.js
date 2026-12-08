@@ -57,3 +57,9 @@ export async function getPostCommnets(req,res){
   const comments = await service.getPostCommnets(post_id);
   return res.status(200).json(comments);
 }
+
+export async function getFullPost(req,res){
+  const post_id = req.body.post_id;
+  const post = await service.getFullPost(post_id);
+  return res.status(200).json(post);
+}

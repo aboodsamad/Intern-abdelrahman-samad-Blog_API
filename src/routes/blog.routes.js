@@ -8,6 +8,7 @@ import {
   getAuthor,
   getCategories,
   getComments,
+  getFullPost,
   getPostCommnets,
   getPosts
 } from "../controller/blog.controller.js";
@@ -24,6 +25,7 @@ router.get("/getposts",getPosts);
 router.post("/addcomment", checkAuthorName, checkContent, addComment);
 router.get("/getcomments", getComments);
 router.get("/getpostcomments", checkPostId, getPostCommnets);
+router.get("/post/get",getFullPost);
 
 
 export default router;
