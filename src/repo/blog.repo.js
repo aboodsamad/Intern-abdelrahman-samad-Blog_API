@@ -8,11 +8,11 @@ export async function addAuthor(name, email) {
   return rows[0];
 }
 
-export async function getAuthor(name) {
-  const { rows } = await pool.query("SELECT * FROM authors WHERE NAME = $1", [
-    name,
+export async function getAuthor(id) {
+  const { rows } = await pool.query("SELECT * FROM authors WHERE id = $1", [
+    id,
   ]);
-  return rows;
+  return rows[0];
 }
 
 export async function addCategory(name) {
@@ -119,6 +119,20 @@ export async function editPost(id, title, content, category_id, author_id) {
 export async function deletePost(id){
   const {rows} = await pool.query(`DELETE FROM posts WHERE id = $1 RETURNING *`,[id]);
   return rows[0];
+}
+
+export async function deleteComment(id){
+  const {rows} = await pool.query(`DELETE FROM comments WHERE id = $1 RETURNING *`, [id]);
+  return rows[0];
+}
+
+export async function deleteAuthor(id){
+  const {rows}  = await pool.query(`DELETE FROM authors WHERE id = $1 AND NOT EXISTS
+    (
+      SELECT * FROM posts WHERE author_id = $1
+    ) RETURNING *`,[id]);
+    return rows;
+    
 }
 
 // export async function getPostCategory(cate_id){

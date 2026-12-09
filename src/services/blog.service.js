@@ -13,8 +13,8 @@ export async function addAuthor(name, email) {
   }
 }
 
-export function getAuthor(name) {
-  const author = repo.getAuthor(name);
+export function getAuthor(id) {
+  const author = repo.getAuthor(id);
   if (!author) throw new AppError("Author has not been found", 404);
   return author;
 }
@@ -119,4 +119,18 @@ export async function deletePost(id){
   if(!post) throw new AppError("there is no post with this id ", 404);
   console.log("we are not here")
   return post;
+}
+
+export async function deleteComment(id){
+  const comment = await repo.deleteComment(id);
+  if(!comment) throw new AppError("there is no comment with this id ",404);
+  return comment;
+}
+
+export async function deleteAuthor(id){
+  const exist = await repo.getAuthor(id);
+  if(!exist) throw new AppError("this author does not exist " , 404);
+  const author = await repo.deleteAuthor(id);
+  if(author.length === 0 ) throw new AppError("we can not delte this error since he/she has posts",400);
+  return author;
 }

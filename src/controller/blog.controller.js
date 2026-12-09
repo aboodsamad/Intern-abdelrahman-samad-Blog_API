@@ -1,21 +1,16 @@
-import {
-  checkEmial,
-  checkId,
-  checkName,
-} from "../middleware/blog.middleware.js";
-
 import * as service from "../services/blog.service.js";
-import { AppError } from "../utils/AppError.js";
+
 
 export async function addAuthor(req, res) {
-  const { name, email } = req.body;
+  const name = req.body.name;
+  const email = req.body.email;
   const author = await service.addAuthor(name, email);
   return res.status(201).json(author);
 }
 
 export async function getAuthor(req, res) {
-  const name = req.body.name;
-  const author = await service.getAuthor(name);
+  const id = Number(req.params.id);
+  const author = await service.getAuthor(id);
   return res.status(200).json(author);
 }
 
@@ -93,4 +88,16 @@ export async function deletePost(req,res){
   const id = Number(req.params.id);
   const post = await service.deletePost(id);
   return res.status(201).json(post);
+}
+
+export async function deleteComment(req,res){
+  const id = Number(req.params.id);
+  const comment = await service.deleteComment(id);
+  return res.status(200).json(comment);
+}
+
+export async function deleteAuthor(req,res){
+  const id = Number(req.params.id);
+  const author = await service.deleteAuthor(id);
+  return res.status(200).json(author);
 }

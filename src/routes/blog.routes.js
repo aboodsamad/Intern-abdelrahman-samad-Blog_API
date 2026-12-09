@@ -15,6 +15,8 @@ import {
   addCategory,
   addComment,
   addPost,
+  deleteAuthor,
+  deleteComment,
   deletePost,
   editPost,
   getAuthor,
@@ -29,19 +31,33 @@ import {
 
 const router = express.Router();
 
-router.post("/author/add", checkName, checkEmial, addAuthor);
-router.get("/author/get", checkName, getAuthor);
-router.post("/category/add", checkName, addCategory);
-router.get("/category/get", getCategories);
-router.post("/post/add", checkTitle, checkContent, addPost);
-router.get("/post/getall", getPosts);
-router.post("/comment/add", checkAuthorName, checkContent, addComment);
-router.get("/comment/get", getComments);
+router.post("/author", checkName, checkEmial, addAuthor);
+router.get("/author/:id", checkId, getAuthor);
+router.delete("/author/:id", checkId, deleteAuthor);
+
+router.post("/category", checkName, addCategory);
+router.get("/category", getCategories);
+
+router.post("/comment", checkAuthorName, checkContent, addComment);
+router.get("/comments", getComments);
+router.delete("/comment/:id", checkId, deleteComment);
+
 router.get("/comment/getpost", checkPostId, getPostCommnets);
-router.get("/post/get", getFullPost);
+
+router.post("/post", checkTitle, checkContent, addPost);
+router.get("/post/getall", getPosts);
+router.get("/post", getFullPost);
 router.get("/post/category", getPostsByCategory);
 router.get("/post/author", checkAuthorName, getAuthorPosts);
-router.patch("/post/:id",checkId, checkTitle, checkContent, checkAuthorId, checkCategoryId, editPost);
+router.patch(
+  "/post/:id",
+  checkId,
+  checkTitle,
+  checkContent,
+  checkAuthorId,
+  checkCategoryId,
+  editPost,
+);
 router.delete("/post/:id", checkId, deletePost);
 
 export default router;

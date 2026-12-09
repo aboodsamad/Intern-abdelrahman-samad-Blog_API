@@ -24,7 +24,7 @@ export function checkEmial(req, res, next) {
   next();
 }
 
-export function checkContent(req,res,next) {
+export function checkContent(req, res, next) {
   const content = req.body.content ?? "";
   if (!content || typeof content !== "string" || !content.trim()) {
     throw new AppError("content can not be null", 400);
@@ -32,7 +32,7 @@ export function checkContent(req,res,next) {
   next();
 }
 
-export function checkTitle(req,res,next) {
+export function checkTitle(req, res, next) {
   const title = req.body.title ?? "";
   if (!title || typeof title !== "string" || !title.trim()) {
     throw new AppError("title can not be null", 400);
@@ -40,31 +40,30 @@ export function checkTitle(req,res,next) {
   next();
 }
 
-
-export function checkAuthorName(req,res, next){
+export function checkAuthorName(req, res, next) {
   const author_name = req.body.author ?? "";
-  if (!author_name || typeof author_name !== "string"|| !author_name.trim()){
+  if (!author_name || typeof author_name !== "string" || !author_name.trim()) {
     throw new AppError("author name can not be null", 400);
   }
   req.body.author = author_name;
   next();
 }
 
-export async function checkPostId(req,res,next){
+export async function checkPostId(req, res, next) {
   const post_id = req.body.post_id ?? -1;
-  if(post_id === -1) throw new AppError("post id can not be null", 400);
+  if (post_id === -1) throw new AppError("post id can not be null", 400);
   next();
 }
 
-export async function checkAuthorId(req,res,next){
+export async function checkAuthorId(req, res, next) {
   const author_id = req.body.author_id ?? -1;
-  if(author_id === -1) throw new AppError("author id can not be null", 400);
+  if (author_id === -1) throw new AppError("author id can not be null", 400);
   next();
 }
 
-export async function checkCategoryId(req,res,next){
+export async function checkCategoryId(req, res, next) {
   const CategoryId = req.body.Category_id ?? -1;
-   console.log(CategoryId);
-  if(CategoryId === -1) throw new AppError("category id can not be null", 400);
+  console.log(CategoryId);
+  if (CategoryId === -1) throw new AppError("category id can not be null", 400);
   next();
 }
