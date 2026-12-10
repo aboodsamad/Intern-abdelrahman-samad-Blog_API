@@ -101,3 +101,11 @@ export async function deleteAuthor(req,res){
   const author = await service.deleteAuthor(id);
   return res.status(200).json(author);
 }
+
+export async function getPostsAsPunch(req,res){
+  const limit = Number(req.query.limit) || 10;
+  const offset = Number(req.query.offset) || 0;
+  const posts = await service.getPostsAsPunch(limit, offset);
+  return res.status(200).json(posts);
+
+}

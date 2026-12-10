@@ -26,6 +26,7 @@ import {
   getFullPost,
   getPostCommnets,
   getPosts,
+  getPostsAsPunch,
   getPostsByCategory,
 } from "../controller/blog.controller.js";
 
@@ -59,5 +60,6 @@ router.patch(
   editPost,
 );
 router.delete("/post/:id", checkId, deletePost);
+router.get("/getposts",getPostsAsPunch);
 
 export default router;

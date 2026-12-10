@@ -116,23 +116,40 @@ export async function editPost(id, title, content, category_id, author_id) {
   return rows;
 }
 
-export async function deletePost(id){
-  const {rows} = await pool.query(`DELETE FROM posts WHERE id = $1 RETURNING *`,[id]);
+export async function deletePost(id) {
+  const { rows } = await pool.query(
+    `DELETE FROM posts WHERE id = $1 RETURNING *`,
+    [id],
+  );
   return rows[0];
 }
 
-export async function deleteComment(id){
-  const {rows} = await pool.query(`DELETE FROM comments WHERE id = $1 RETURNING *`, [id]);
+export async function deleteComment(id) {
+  const { rows } = await pool.query(
+    `DELETE FROM comments WHERE id = $1 RETURNING *`,
+    [id],
+  );
   return rows[0];
 }
 
-export async function deleteAuthor(id){
-  const {rows}  = await pool.query(`DELETE FROM authors WHERE id = $1 AND NOT EXISTS
+export async function deleteAuthor(id) {
+  const { rows } = await pool.query(
+    `DELETE FROM authors WHERE id = $1 AND NOT EXISTS
     (
       SELECT * FROM posts WHERE author_id = $1
-    ) RETURNING *`,[id]);
+    ) RETURNING *`,
+    [id],
+  );
+  return rows;
+}
+
+export async function getPostsAsPunch(limit, offset){
+  const {rows} = await pool.query(`
+      SELECT * FROM posts ORDER BY created_at DESC LIMIT $1 OFFSET $2;
+    `,[limit, offset]);
+    console.log(rows)
     return rows;
-    
+
 }
 
 // export async function getPostCategory(cate_id){

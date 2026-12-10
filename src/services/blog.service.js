@@ -134,3 +134,9 @@ export async function deleteAuthor(id){
   if(author.length === 0 ) throw new AppError("we can not delte this error since he/she has posts",400);
   return author;
 }
+
+export async function getPostsAsPunch(limit , offset){
+  const posts = await repo.getPostsAsPunch(limit , offset);
+  if(!posts.length) throw new AppError("there is no posts ", 400);
+  return posts;
+}
