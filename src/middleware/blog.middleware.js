@@ -11,7 +11,7 @@ export function checkId(req, res, next) {
 }
 
 export function checkName(req, res, next) {
-  const name = req.body.name ?? "";
+  const name = req.query.name ?? "";
 
   if (!name || typeof name !== "string" || !name.trim()) {
     throw new AppError("Name can not be empty", 400);
@@ -19,7 +19,7 @@ export function checkName(req, res, next) {
   next();
 }
 export function checkEmial(req, res, next) {
-  const email = req.body.email ?? "";
+  const email = req.query.email ?? "";
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email))
     throw new AppError("Please Enter a valid Email", 400);
@@ -39,21 +39,6 @@ export function checkTitle(req, res, next) {
   if (!title || typeof title !== "string" || !title.trim()) {
     throw new AppError("title can not be null", 400);
   }
-  next();
-}
-
-export function checkAuthorName(req, res, next) {
-  const author_name = req.body.author ?? "";
-  if (!author_name || typeof author_name !== "string" || !author_name.trim()) {
-    throw new AppError("author name can not be null", 400);
-  }
-  req.body.author = author_name;
-  next();
-}
-
-export async function checkPostId(req, res, next) {
-  const post_id = req.body.post_id ?? -1;
-  if (post_id === -1) throw new AppError("post id can not be null", 500);
   next();
 }
 

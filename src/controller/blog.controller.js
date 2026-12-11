@@ -1,8 +1,8 @@
 import * as service from "../services/blog.service.js";
 
 export async function addAuthor(req, res) {
-  const name = req.body.name;
-  const email = req.body.email;
+  const name = req.query.name ?? "";
+  const email = req.query.email ?? "";
   const author = await service.addAuthor(name, email);
   return res.status(201).json(author);
 }
@@ -14,7 +14,7 @@ export async function getAuthor(req, res) {
 }
 
 export async function addCategory(req, res) {
-  const categoryName = req.body.name;
+  const categoryName = req.query.name;
   const category = await service.addCategory(categoryName);
   return res.status(201).json(category);
 }
@@ -47,25 +47,25 @@ export async function getComments(req, res) {
 }
 
 export async function getPostCommnets(req, res) {
-  const post_id = req.body.post_id;
+  const post_id = req.query.id ?? -2;
   const comments = await service.getPostCommnets(post_id);
   return res.status(200).json(comments);
 }
 
 export async function getFullPost(req, res) {
-  const post_id = req.body.post_id;
+  const post_id = req.query.id;
   const post = await service.getFullPost(post_id);
   return res.status(200).json(post);
 }
 
 export async function getPostsByCategory(req, res) {
-  const category_id = req.body.category_id;
+  const category_id = req.query.id;
   const posts = await service.getPostsByCategory(category_id);
   return res.status(200).json(posts);
 }
 
 export async function getAuthorPosts(req, res) {
-  const author_id = req.body.author_id;
+  const author_id = req.query.id;
   const posts = await service.getAuthorPosts(author_id);
   return res.status(200).json(posts);
 }

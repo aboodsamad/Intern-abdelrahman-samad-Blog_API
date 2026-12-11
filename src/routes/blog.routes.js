@@ -1,13 +1,11 @@
 import express from "express";
 import {
   checkAuthorId,
-  checkAuthorName,
   checkCategoryId,
   checkContent,
   checkEmial,
   checkId,
   checkName,
-  checkPostId,
   checkTitle,
   checkPagination,
 } from "../middleware/blog.middleware.js";
@@ -44,12 +42,12 @@ router.post("/comment", checkContent, addComment);
 router.get("/comments", getComments);
 router.delete("/comment/:id", checkId, deleteComment);
 
-router.get("/comment/getpost", checkPostId, getPostCommnets);
+router.get("/comment/getpost", checkId, getPostCommnets);
 
 router.post("/post", checkTitle, checkContent, addPost);
 router.get("/post/getall", getPosts);
-router.get("/post", getFullPost);
-router.get("/post/category", getPostsByCategory);
+router.get("/post", checkId, getFullPost);
+router.get("/post/category", checkId, getPostsByCategory);
 router.get("/post/author/:id", checkId, getAuthorPosts);
 router.patch(
   "/post/:id",
