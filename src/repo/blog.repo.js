@@ -54,12 +54,19 @@ export async function getFullPost(id) {
   return rows[0];
 }
 
-export async function addComments(content, post_id, authro_id) {
+export async function addComment(content,authro_id, post_id) {
   const { rows } = await pool.query(
     "INSERT INTO comments (content, post_id,author_id) VALUES ($1,$2,$3) RETURNING * ",
     [content, post_id, authro_id],
   );
-  return rows;
+  return rows[0];
+}
+
+export async function checkPostExist(post_id){
+  const {rows} = await pool.query(`
+      SELECT * FROM posts WHERE id = $1
+    `,[post_id]);
+    return rows[0];
 }
 
 export async function getComments() {
@@ -82,23 +89,24 @@ export async function getPostsByCategory(category_id) {
              a.name AS author_name          
       FROM posts p
       JOIN authors a ON a.id = p.author_id
-      JOIN category c  ON c.id=$1
+      WHERE p.category_id = $1
+      ORDER BY p.created_at DESC
     `,
     [category_id],
   );
   return rows;
 }
 
-export async function getAuthorPosts(author_name) {
+export async function getAuthorPosts(author_id) {
   const { rows } = await pool.query(
     `
     SELECT p.id, p.title, p.content,p.created_at,
            c.name AS category
     FROM posts p
     JOIN category c ON c.id = p.category_id
-    JOIN authors a ON a.name = $1
+    JOIN authors a ON a.name = p.author_id WHERE a.id = $1
     `,
-    [author_name],
+    [author_id],
   );
   return rows;
 }
@@ -112,8 +120,7 @@ export async function editPost(id, title, content, category_id, author_id) {
     `,
     [id, title, content, category_id, author_id],
   );
-  console.log(rows);
-  return rows;
+  return rows[0];
 }
 
 export async function deletePost(id) {
@@ -147,7 +154,6 @@ export async function getPostsAsPunch(limit, offset){
   const {rows} = await pool.query(`
       SELECT * FROM posts ORDER BY created_at DESC LIMIT $1 OFFSET $2;
     `,[limit, offset]);
-    console.log(rows)
     return rows;
 
 }
@@ -162,13 +168,7 @@ export async function getPostsAsPunch(limit, offset){
 //   return rows;
 // }
 
-export async function getAuthorId(author) {
-  const { rows } = await pool.query("SELECT id FROM authors WHERE name = $1", [
-    author,
-  ]);
 
-  return rows[0]?.id;
-}
 export async function getCategoryId(category) {
   const { rows } = await pool.query("SELECT id FROM category WHERE name = $1", [
     category,

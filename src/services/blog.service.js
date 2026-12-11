@@ -13,8 +13,8 @@ export async function addAuthor(name, email) {
   }
 }
 
-export function getAuthor(id) {
-  const author = repo.getAuthor(id);
+export async function getAuthor(id) {
+  const author = await repo.getAuthor(id);
   if (!author) throw new AppError("Author has not been found", 404);
   return author;
 }
@@ -39,13 +39,10 @@ export async function getCategories() {
   return categories;
 }
 
-export async function addPost(title, content, category, author) {
-  const [author_id, category_id] = await Promise.all([
-    getCategoryId(category),
-    getAuthorId(author),
-  ]);
+export async function addPost(title, content, category, author_id) {
+  const category_id = await getCategoryId(category);
 
-  const post = await repo.addPost(title, content, category_id.id, author_id.id);
+  const post = await repo.addPost(title, content, category_id, author_id);
   return post;
 }
 
@@ -63,17 +60,10 @@ async function getCategoryId(category_name) {
   return category;
 }
 
-async function getAuthorId(author_name) {
-  const author = await repo.getAuthorId(author_name);
-  if (!author) {
-    throw new AppError("author does not exist", 404);
-  }
-  return author;
-}
-
-export async function addComment(title, author, post_id) {
-  const author_id = await getAuthorId(author);
-  const comment = await repo.addComments(title, author_id, post_id);
+export async function addComment(title, author_id, post_id) {
+  const isPost = await repo.checkPostExist(post_id);
+  if (!isPost) throw new AppError("there is no post with this is ", 404);
+  const comment = await repo.addComment(title, author_id, post_id);
   return comment;
 }
 
@@ -101,8 +91,8 @@ export async function getPostsByCategory(category_id) {
   return posts;
 }
 
-export async function getAuthorPosts(author_name) {
-  const posts = await repo.getAuthorPosts(author_name);
+export async function getAuthorPosts(author_id) {
+  const posts = await repo.getAuthorPosts(author_id);
   if (!posts)
     throw new AppError("there is no posts writen by this author", 400);
   return posts;
@@ -110,33 +100,36 @@ export async function getAuthorPosts(author_name) {
 
 export async function editPost(id, title, content, category_id, author_id) {
   const post = await repo.editPost(id, title, content, category_id, author_id);
+  if (!post) throw new AppError("there is no post with this id ", 404);
   return post;
 }
 
-export async function deletePost(id){
+export async function deletePost(id) {
   const post = await repo.deletePost(id);
-  console.log(post);
-  if(!post) throw new AppError("there is no post with this id ", 404);
-  console.log("we are not here")
+  if (!post) throw new AppError("there is no post with this id ", 404);
   return post;
 }
 
-export async function deleteComment(id){
+export async function deleteComment(id) {
   const comment = await repo.deleteComment(id);
-  if(!comment) throw new AppError("there is no comment with this id ",404);
+  if (!comment) throw new AppError("there is no comment with this id ", 404);
   return comment;
 }
 
-export async function deleteAuthor(id){
+export async function deleteAuthor(id) {
   const exist = await repo.getAuthor(id);
-  if(!exist) throw new AppError("this author does not exist " , 404);
+  if (!exist) throw new AppError("this author does not exist ", 404);
   const author = await repo.deleteAuthor(id);
-  if(author.length === 0 ) throw new AppError("we can not delte this error since he/she has posts",400);
+  if (author.length === 0)
+    throw new AppError(
+      "we can not delte this error since he/she has posts",
+      409,
+    );
   return author;
 }
 
-export async function getPostsAsPunch(limit , offset){
-  const posts = await repo.getPostsAsPunch(limit , offset);
-  if(!posts.length) throw new AppError("there is no posts ", 400);
+export async function getPostsAsPunch(limit, offset) {
+  const posts = await repo.getPostsAsPunch(limit, offset);
+  if (posts.length == 0) throw new AppError("there is no posts ", 400);
   return posts;
 }

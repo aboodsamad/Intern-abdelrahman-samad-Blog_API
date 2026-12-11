@@ -26,8 +26,8 @@ export async function getCategories(req, res) {
 }
 
 export async function addPost(req, res) {
-  const { title, content, category, author } = req.body;
-  const post = await service.addPost(title, content, category, author);
+  const { title, content, category, author_id } = req.body;
+  const post = await service.addPost(title, content, category, author_id);
   return res.status(201).json(post);
 }
 
@@ -37,8 +37,8 @@ export async function getPosts(req, res) {
 }
 
 export async function addComment(req, res) {
-  const { content, author, post_id } = req.body;
-  const comment = await service.addComment(content, author, post_id);
+  const { content, author_id, post_id } = req.body;
+  const comment = await service.addComment(content, author_id, post_id);
   return res.status(201).json(comment);
 }
 
@@ -66,19 +66,19 @@ export async function getPostsByCategory(req, res) {
 }
 
 export async function getAuthorPosts(req, res) {
-  const author_name = req.body.author;
-  const posts = await service.getAuthorPosts(author_name);
+  const author_name = req.body.author_id;
+  const posts = await service.getAuthorPosts(author_id);
   return res.status(200).json(posts);
 }
 
 export async function editPost(req, res) {
   const id = Number(req.params.id);
-  const { title, content, Category_id, author_id } = req.body;
+  const { title, content, category_id, author_id } = req.body;
   const post = await service.editPost(
     id,
     title,
     content,
-    Category_id,
+    category_id,
     author_id,
   );
   return res.status(200).json(post);

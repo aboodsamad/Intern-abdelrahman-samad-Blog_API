@@ -1,8 +1,9 @@
+import { application } from "express";
 import { AppError } from "../utils/AppError.js";
 
 export function checkId(req, res, next) {
   const id = Number(req.params.id);
-  if (!Number.isInteger(id)) {
+  if (!Number.isInteger(id) || id < 0) {
     throw new AppError("you have to enter the id ", 400);
   }
   req.params.id = id;
@@ -20,7 +21,8 @@ export function checkName(req, res, next) {
 export function checkEmial(req, res, next) {
   const email = req.body.email ?? "";
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) throw new AppError("Please Enter a valid Email");
+  if (!emailRegex.test(email))
+    throw new AppError("Please Enter a valid Email", 500);
   next();
 }
 
@@ -62,8 +64,19 @@ export async function checkAuthorId(req, res, next) {
 }
 
 export async function checkCategoryId(req, res, next) {
-  const CategoryId = req.body.Category_id ?? -1;
-  console.log(CategoryId);
+  const CategoryId = req.body.category_id ?? -1;
   if (CategoryId === -1) throw new AppError("category id can not be null", 400);
+  next();
+}
+
+export function checkPagination(req, res, next) {
+  const offset = Number(req.query.offset ?? -1);
+  const limit = Number(req.query.limit ?? -1);
+  if (!offset || offset <= 0)
+    throw new AppError("offset can not be negative", 400);
+
+  if (!limit || limit <= 0 || limit > 100)
+    throw new AppError("limit must be from an integer from 1 to 100", 400);
+
   next();
 }
