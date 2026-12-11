@@ -1,6 +1,5 @@
 import * as service from "../services/blog.service.js";
 
-
 export async function addAuthor(req, res) {
   const name = req.body.name;
   const email = req.body.email;
@@ -26,7 +25,7 @@ export async function getCategories(req, res) {
 }
 
 export async function addPost(req, res) {
-  const { title, content, category, author_id } = req.body;
+  const { title, content, category, author_id } = req.body ?? {};
   const post = await service.addPost(title, content, category, author_id);
   return res.status(201).json(post);
 }
@@ -37,7 +36,7 @@ export async function getPosts(req, res) {
 }
 
 export async function addComment(req, res) {
-  const { content, author_id, post_id } = req.body;
+  const { content, author_id, post_id } = req.body ?? {};
   const comment = await service.addComment(content, author_id, post_id);
   return res.status(201).json(comment);
 }
@@ -73,7 +72,7 @@ export async function getAuthorPosts(req, res) {
 
 export async function editPost(req, res) {
   const id = Number(req.params.id);
-  const { title, content, category_id, author_id } = req.body;
+  const { title, content, category_id, author_id } = req.body ?? {};
   const post = await service.editPost(
     id,
     title,
@@ -84,28 +83,27 @@ export async function editPost(req, res) {
   return res.status(200).json(post);
 }
 
-export async function deletePost(req,res){
+export async function deletePost(req, res) {
   const id = Number(req.params.id);
   const post = await service.deletePost(id);
-  return res.status(201).json(post);
+  return res.status(200).json(post);
 }
 
-export async function deleteComment(req,res){
+export async function deleteComment(req, res) {
   const id = Number(req.params.id);
   const comment = await service.deleteComment(id);
   return res.status(200).json(comment);
 }
 
-export async function deleteAuthor(req,res){
+export async function deleteAuthor(req, res) {
   const id = Number(req.params.id);
   const author = await service.deleteAuthor(id);
   return res.status(200).json(author);
 }
 
-export async function getPostsAsPunch(req,res){
+export async function getPostsAsPunch(req, res) {
   const limit = Number(req.query.limit) || 10;
   const offset = Number(req.query.offset) || 0;
   const posts = await service.getPostsAsPunch(limit, offset);
   return res.status(200).json(posts);
-
 }

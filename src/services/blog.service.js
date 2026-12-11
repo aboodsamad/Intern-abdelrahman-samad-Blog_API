@@ -130,6 +130,5 @@ export async function deleteAuthor(id) {
 
 export async function getPostsAsPunch(limit, offset) {
   const posts = await repo.getPostsAsPunch(limit, offset);
-  if (posts.length == 0) throw new AppError("there is no posts ", 400);
   return posts;
 }

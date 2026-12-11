@@ -54,7 +54,7 @@ export async function getFullPost(id) {
   return rows[0];
 }
 
-export async function addComment(content,authro_id, post_id) {
+export async function addComment(content, authro_id, post_id) {
   const { rows } = await pool.query(
     "INSERT INTO comments (content, post_id,author_id) VALUES ($1,$2,$3) RETURNING * ",
     [content, post_id, authro_id],
@@ -62,11 +62,14 @@ export async function addComment(content,authro_id, post_id) {
   return rows[0];
 }
 
-export async function checkPostExist(post_id){
-  const {rows} = await pool.query(`
+export async function checkPostExist(post_id) {
+  const { rows } = await pool.query(
+    `
       SELECT * FROM posts WHERE id = $1
-    `,[post_id]);
-    return rows[0];
+    `,
+    [post_id],
+  );
+  return rows[0];
 }
 
 export async function getComments() {
@@ -104,7 +107,7 @@ export async function getAuthorPosts(author_id) {
            c.name AS category
     FROM posts p
     JOIN category c ON c.id = p.category_id
-    JOIN authors a ON a.name = p.author_id WHERE a.id = $1
+    WHERE p.author_id = $1
     `,
     [author_id],
   );
@@ -150,12 +153,14 @@ export async function deleteAuthor(id) {
   return rows;
 }
 
-export async function getPostsAsPunch(limit, offset){
-  const {rows} = await pool.query(`
+export async function getPostsAsPunch(limit, offset) {
+  const { rows } = await pool.query(
+    `
       SELECT * FROM posts ORDER BY created_at DESC LIMIT $1 OFFSET $2;
-    `,[limit, offset]);
-    return rows;
-
+    `,
+    [limit, offset],
+  );
+  return rows;
 }
 
 // export async function getPostCategory(cate_id){
@@ -167,7 +172,6 @@ export async function getPostsAsPunch(limit, offset){
 //   const {rows} = await pool.query("SELECT name FROM authors WHERE id = $1",[auth_id]);
 //   return rows;
 // }
-
 
 export async function getCategoryId(category) {
   const { rows } = await pool.query("SELECT id FROM category WHERE name = $1", [

@@ -50,7 +50,7 @@ router.post("/post", checkTitle, checkContent, addPost);
 router.get("/post/getall", getPosts);
 router.get("/post", getFullPost);
 router.get("/post/category", getPostsByCategory);
-router.get("/post/author", checkId, getAuthorPosts);
+router.get("/post/author/:id", checkId, getAuthorPosts);
 router.patch(
   "/post/:id",
   checkId,
