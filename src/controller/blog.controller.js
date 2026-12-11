@@ -66,7 +66,7 @@ export async function getPostsByCategory(req, res) {
 }
 
 export async function getAuthorPosts(req, res) {
-  const author_name = req.body.author_id;
+  const author_id = req.body.author_id;
   const posts = await service.getAuthorPosts(author_id);
   return res.status(200).json(posts);
 }
