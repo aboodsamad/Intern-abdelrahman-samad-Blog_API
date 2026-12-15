@@ -2,7 +2,7 @@ import { application } from "express";
 import { AppError } from "../utils/AppError.js";
 
 export function checkId(req, res, next) {
-  const id = Number(req.params.id);
+  const id = Number(req.params.id) ?? -1;
   if (!Number.isInteger(id) || id <= 0) {
     throw new AppError("you have to enter the id ", 500);
   }
@@ -55,8 +55,8 @@ export async function checkCategoryId(req, res, next) {
 }
 
 export function checkPagination(req, res, next) {
-  const offset = Number(req.query.offset ?? 10);
-  const limit = Number(req.query.limit ?? 0);
+  const offset = Number(req.query.offset ?? 0);
+  const limit = Number(req.query.limit ?? 10);
   if (!Number.isInteger(offset) || offset < 0)
     throw new AppError("offset can not be negative", 400);
 
