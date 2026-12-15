@@ -21,4 +21,4 @@ Node.js, Express and PostgreSQL (using the pg library).
 
 Installation
 
-You need Node.js, npm and PostgreSQL installed. Clone the repo, run npm install, create a database called blogdb and run the schema.sql file inside it to create the tables. Create a file called .env in the root of the project and put PORT=4000 and DATABASE_URL. Start the server by running npm run dev. Open http://localhost:4000/blog/post/getall to see the posts. Use Postman to try POST, PATCH and DELETE.
+You need Node.js, npm and PostgreSQL installed. Clone the repo, run npm install, create a database called blogdb and run the schema.sql file inside it to create the tables. Create a file called .env in the root of the project and put PORT=4000 and DATABASE_URL. Start the server by running npm run dev. Open http://localhost:4000/blog/ to see the posts. Use Postman to try POST, PATCH and DELETE.
