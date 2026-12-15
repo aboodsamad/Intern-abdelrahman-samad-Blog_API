@@ -3,6 +3,7 @@ Blog API
 A REST API I built with Node.js, Express and PostgreSQL. You can add, get, edit and delete authors, categories, posts and comments. The goal of the project is working with relationships between tables (data modeling, foreign keys and JOIN queries). The data is stored in a PostgreSQL database, so it stays after the server restarts.
 
 Endpoints
+
 All routes start with /blog
 
 * Authors: POST /author, GET /author/:id, DELETE /author/:id
